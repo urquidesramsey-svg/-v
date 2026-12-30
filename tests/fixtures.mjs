@@ -1,0 +1,5 @@
+import {migrateData} from '../model.js';
+export const now='2026-12-23T12:00:00.000Z';
+export function legacy(){return {schemaVersion:1,revision:7,people:[{id:'p1',name:'虚构甲',type:'real',book:'',description:'隐私备注',notes:Array(8).fill('旧维度笔记'),createdAt:now,updatedAt:now}],samples:[{id:'s1',personId:'p1',date:'2020-01-01',source:'现实观察',dimension:3,event:'虚构甲询问具体原因。',reaction:'说“可以解释一下吗？”',hypothesis:'可能想理解限制',alternatives:'也可能在寻找协商空间',evidence:'新的观察',status:'supported',createdAt:now,updatedAt:now}],trainings:[{week:'2026-12-21',dimension:3,theme:'冲突',focus:'如何回应',scenes:'被反驳',requirements:'慢一点'}],reviews:[{week:'2026-12-21',answers:['发现','支持','过读','修正','下周'],updatedAt:now}],settings:{theme:'dark'}};}
+export function fixture(){return migrateData(legacy());}
+export function multi(){const d=fixture();d.people.push({...structuredClone(d.people[0]),id:'p2',name:'虚构乙'});d.people.push({...structuredClone(d.people[0]),id:'p3',name:'虚构丙'});d.events[0].personIds.push('p2','p3');d.events[0].title='虚构甲与虚构乙';d.behaviors.push({...structuredClone(d.behaviors[0]),id:'b2',personId:'p2',reaction:'虚构乙回答',hypothesis:'另一种解释',evidence:'',status:'pending'});return d;}

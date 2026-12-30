@@ -4,3 +4,7 @@ coverage/
 work/
 *backup*.json
 观人备份*.json
+
+# Private V1.1 event exports (never commit observations)
+观人-事件-*.json
+观人-事件-*.md

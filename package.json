@@ -1,5 +1,5 @@
 {
-  "name": "guanren", "version": "1.0.0", "private": true, "type": "module",
+  "name": "guanren", "version": "1.1.0", "private": true, "type": "module",
   "description": "观人：本地优先的人类行为观察手记",
   "scripts": {"start": "python3 -m http.server 4173 --bind 127.0.0.1", "test": "node --test tests/*.test.mjs"},
   "engines": {"node": ">=20"}

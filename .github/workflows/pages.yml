@@ -20,15 +20,12 @@ jobs:
       - uses: actions/checkout@v6
       - name: Validate JavaScript
         run: |
-          node --check app.js
-          node --check model.js
-          node --check storage.js
-          node --check sw.js
-          node --test tests/*.test.mjs
+          for file in *.js tests/*.js; do node --check "$file"; done
+          npm test
       - name: Prepare static files only
         run: |
           mkdir _site
-          cp index.html styles.css theme.js app.js model.js storage.js sw.js manifest.webmanifest .nojekyll _site/
+          cp index.html styles.css theme.js app.js model.js legacy-v1.js tools.js event-export.js markdown.js storage.js sw.js manifest.webmanifest .nojekyll _site/
           cp -R assets _site/assets
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
