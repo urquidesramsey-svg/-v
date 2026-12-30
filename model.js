@@ -1,7 +1,7 @@
 import {validateData as validateLegacy, DIMENSIONS, STATUSES, REVIEW_FIELDS, uid, localDate, addDays, weekStart, inWeek, defaultTraining, dateObject} from './legacy-v1.js';
 import {defaultTools, ANALYSIS_FIELDS} from './tools.js';
 export {DIMENSIONS,STATUSES,REVIEW_FIELDS,uid,localDate,addDays,weekStart,inWeek,defaultTraining,dateObject};
-export const APP_VERSION='1.1.0';
+export const APP_VERSION='1.2.0';
 export const SCHEMA_VERSION=2;
 export const BEHAVIOR_FIELDS=['reaction','hypothesis','alternatives','evidence',...ANALYSIS_FIELDS[3].map(x=>x[0])];
 export function emptyData(){return {schemaVersion:SCHEMA_VERSION,revision:0,people:[],events:[],behaviors:[],aiAnalyses:[],judgments:[],questions:[],tools:defaultTools(),trainings:[],reviews:[],settings:{theme:'system'}};}

@@ -1,0 +1,197 @@
+{
+  "app": "guanren-incremental",
+  "version": 1,
+  "data": {
+    "schemaVersion": 2,
+    "people": [
+      {
+        "id": "demo-person-a",
+        "name": "示例人物甲",
+        "type": "real",
+        "book": "",
+        "description": "仅用于格式示例；请替换为你的记录",
+        "notes": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "createdAt": "2026-12-30T04:00:00.000Z",
+        "updatedAt": "2026-12-30T04:00:00.000Z"
+      },
+      {
+        "id": "demo-person-b",
+        "name": "示例人物乙",
+        "type": "book",
+        "book": "虚构示例书",
+        "description": "仅用于格式示例；请替换为你的记录",
+        "notes": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "createdAt": "2026-12-30T04:00:00.000Z",
+        "updatedAt": "2026-12-30T04:00:00.000Z"
+      }
+    ],
+    "events": [
+      {
+        "id": "demo-event-1",
+        "title": "讨论借用",
+        "date": "2026-12-30",
+        "source": "虚构示例，不是真实观察",
+        "dimension": 3,
+        "event": "甲询问是否可以借用；乙询问归还时间。",
+        "personIds": [
+          "demo-person-a",
+          "demo-person-b"
+        ],
+        "createdAt": "2026-12-30T04:00:00.000Z",
+        "updatedAt": "2026-12-30T04:00:00.000Z"
+      },
+      {
+        "id": "demo-event-2",
+        "title": "说明新的安排",
+        "date": "2026-12-30",
+        "source": "虚构示例，不是真实观察",
+        "dimension": 3,
+        "event": "甲说明安排变动，并提出一个可选时间。",
+        "personIds": [
+          "demo-person-a"
+        ],
+        "createdAt": "2026-12-30T04:00:00.000Z",
+        "updatedAt": "2026-12-30T04:00:00.000Z"
+      }
+    ],
+    "behaviors": [
+      {
+        "reaction": "询问能否借用。",
+        "hypothesis": "",
+        "alternatives": "",
+        "evidence": "",
+        "purpose": "",
+        "method": "",
+        "tradeoffs": "",
+        "tendency": "",
+        "supplement": "",
+        "status": "pending",
+        "id": "demo-behavior-a1",
+        "eventId": "demo-event-1",
+        "personId": "demo-person-a",
+        "createdAt": "2026-12-30T04:00:00.000Z",
+        "updatedAt": "2026-12-30T04:00:00.000Z"
+      },
+      {
+        "reaction": "询问预计归还时间。",
+        "hypothesis": "",
+        "alternatives": "",
+        "evidence": "",
+        "purpose": "",
+        "method": "",
+        "tradeoffs": "",
+        "tendency": "",
+        "supplement": "",
+        "status": "pending",
+        "id": "demo-behavior-b1",
+        "eventId": "demo-event-1",
+        "personId": "demo-person-b",
+        "createdAt": "2026-12-30T04:00:00.000Z",
+        "updatedAt": "2026-12-30T04:00:00.000Z"
+      },
+      {
+        "reaction": "说明变化并提出新的时间。",
+        "hypothesis": "",
+        "alternatives": "",
+        "evidence": "",
+        "purpose": "",
+        "method": "",
+        "tradeoffs": "",
+        "tendency": "",
+        "supplement": "",
+        "status": "pending",
+        "id": "demo-behavior-a2",
+        "eventId": "demo-event-2",
+        "personId": "demo-person-a",
+        "createdAt": "2026-12-30T04:00:00.000Z",
+        "updatedAt": "2026-12-30T04:00:00.000Z"
+      }
+    ],
+    "aiAnalyses": [
+      {
+        "id": "demo-ai-1",
+        "eventId": "demo-event-1",
+        "title": "另一种可能解释",
+        "date": "2026-12-30",
+        "personIds": [
+          "demo-person-b"
+        ],
+        "body": "可能在确认安排；这不是已验证的人物特征。",
+        "createdAt": "2026-12-30T04:00:00.000Z",
+        "updatedAt": "2026-12-30T04:00:00.000Z"
+      },
+      {
+        "id": "demo-ai-2",
+        "eventId": "demo-event-2",
+        "title": "仍待观察",
+        "date": "2026-12-30",
+        "personIds": [],
+        "body": "仅凭这个事件不足以判断其长期倾向。",
+        "createdAt": "2026-12-30T04:00:00.000Z",
+        "updatedAt": "2026-12-30T04:00:00.000Z"
+      }
+    ],
+    "judgments": [
+      {
+        "id": "demo-judgment-a",
+        "personId": "demo-person-a",
+        "content": "这两次示例中主动进行了沟通。",
+        "dimension": 3,
+        "eventIds": [
+          "demo-event-1",
+          "demo-event-2"
+        ],
+        "behaviorIds": [
+          "demo-behavior-a1",
+          "demo-behavior-a2"
+        ],
+        "context": "仅限本次示例情境，不能推广为稳定性格",
+        "formedDate": "2026-12-30",
+        "status": "single",
+        "notes": "用户主动选择保存的暂时认识；尚待验证",
+        "lastRevisedDate": "",
+        "history": [],
+        "createdAt": "2026-12-30T04:00:00.000Z",
+        "updatedAt": "2026-12-30T04:00:00.000Z"
+      },
+      {
+        "id": "demo-judgment-b",
+        "personId": "demo-person-b",
+        "content": "本次示例中先询问了归还时间。",
+        "dimension": 3,
+        "eventIds": [
+          "demo-event-1"
+        ],
+        "behaviorIds": [
+          "demo-behavior-b1"
+        ],
+        "context": "仅限本次示例情境，不能推广为稳定性格",
+        "formedDate": "2026-12-30",
+        "status": "single",
+        "notes": "用户主动选择保存的暂时认识；尚待验证",
+        "lastRevisedDate": "",
+        "history": [],
+        "createdAt": "2026-12-30T04:00:00.000Z",
+        "updatedAt": "2026-12-30T04:00:00.000Z"
+      }
+    ]
+  }
+}

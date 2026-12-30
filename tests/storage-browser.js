@@ -1,5 +1,7 @@
 import {openStore,writeData,readData,DB_NAME,DB_VERSION} from '../storage.js';
 import {emptyData,parseBackup,makeBackup} from '../model.js';import {legacy,multi} from './fixtures.mjs';
+import {applyIncremental} from '../incremental-import.js';
+import {incrementalExample} from '../import-format.js';
 const log=[];const assert=(ok,msg)=>{if(!ok)throw new Error(msg);log.push(`通过：${msg}`);};
 // This harness is excluded from deployment and refuses the production app path.
 try{
@@ -16,5 +18,12 @@ try{
  const a=structuredClone(loaded),b=structuredClone(loaded);a.people[0].name='先提交';b.people[0].name='后提交';const results=await Promise.allSettled([writeData(a,revision),writeData(b,revision)]);assert(results.filter(r=>r.status==='fulfilled').length===1&&results.filter(r=>r.status==='rejected').length===1,'并发写入仅一个成功');
  loaded=await readData();const backup=parseBackup(makeBackup(loaded)),cleared=await writeData(emptyData(),loaded.revision);loaded=await writeData(backup,cleared.revision);assert(loaded.events.length===1&&loaded.behaviors.length===2&&loaded.reviews[0].answers[3]==='修正'&&loaded.settings.theme==='dark','新版完整备份恢复所有实体与偏好');
  const invalid=structuredClone(loaded);invalid.behaviors[0].personId='missing';let rejected=false;try{await writeData(invalid,loaded.revision);}catch{rejected=true;}assert(rejected&&(await readData()).revision===loaded.revision,'无效写入不改变原数据和 revision');
+ const beforeImport=structuredClone(loaded),incremental=incrementalExample();const plan=applyIncremental(loaded,incremental);loaded=await writeData(plan.next,loaded.revision);
+ assert(loaded.events.length===beforeImport.events.length+2&&loaded.people.length===beforeImport.people.length+2&&loaded.aiAnalyses.length===2&&loaded.judgments.length===2,'增量导入一次事务保存全部关联实体');
+ assert(['trainings','reviews','settings','tools','questions'].every(k=>JSON.stringify(loaded[k])===JSON.stringify(beforeImport[k]))&&JSON.stringify(loaded.behaviors[0])===JSON.stringify(beforeImport.behaviors[0]),'增量导入保留旧验证、训练、复盘、工具、问题和设置');
+ const afterImport=JSON.stringify(await rawGet()),repeat=applyIncremental(loaded,incremental);assert(Object.values(repeat.counts).every(n=>!n)&&JSON.stringify(await rawGet())===afterImport,'重复预览无新增，不写入或增加 revision');
+ incremental.data.events[0].event='与已导入记录冲突';let conflict=false;try{applyIncremental(loaded,incremental);}catch{conflict=true;}assert(conflict&&JSON.stringify(await rawGet())===afterImport,'增量冲突阻止整批，数据库逐字不变');
+ const stalePlan=applyIncremental(loaded,{...incrementalExample(),data:{...incrementalExample().data,people:[],events:[],behaviors:[],aiAnalyses:[],judgments:[]}});
+ const newer=structuredClone(loaded);newer.people[0].description='另一个窗口更新';loaded=await writeData(newer,loaded.revision);let staleImport=false;try{await writeData(stalePlan.next,stalePlan.next.revision);}catch{staleImport=true;}assert(staleImport&&(await readData()).people[0].description==='另一个窗口更新','预览期间另一窗口修改后，过期导入无法覆盖');
  db.close();document.getElementById('result').textContent=log.join('\n')+'\n全部通过';
 }catch(error){document.getElementById('result').textContent=log.join('\n')+'\n失败：'+error.stack;}

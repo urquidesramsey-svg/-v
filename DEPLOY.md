@@ -34,7 +34,7 @@ GitHub 认证请通过正常登录流程完成，不要把密码或访问令牌�
 应用本身没有构建步骤，也可通过仓库网页的 **Add file → Upload files** 上传以下内容到根目录：
 
 - `index.html`
-- `app.js`、`model.js`、`legacy-v1.js`、`storage.js`、`tools.js`、`event-export.js`、`markdown.js`、`theme.js`、`sw.js`
+- `app.js`、`model.js`、`legacy-v1.js`、`storage.js`、`tools.js`、`event-export.js`、`markdown.js`、`incremental-import.js`、`import-format.js`、`theme.js`、`sw.js`
 - `styles.css`
 - `manifest.webmanifest`
 - 整个 `assets/` 文件夹
@@ -54,7 +54,7 @@ GitHub 认证请通过正常登录流程完成，不要把密码或访问令牌�
 ## 更新版本
 
 1. 修改源文件，运行 `npm test` 及 JS 语法检查。
-2. 修改 `sw.js` 的 `VERSION`（例如 `1.1.0-20261230`），并同步 `model.js` 的 `APP_VERSION` 和 package 版本；数据 Schema 与 IndexedDB 物理版本分别管理，不因静态更新随意改动。
+2. 修改 `sw.js` 的 `VERSION`（例如 `1.2.0-20261230-r2`），并同步 `model.js` 的 `APP_VERSION` 和 package 版本；数据 Schema 与 IndexedDB 物理版本分别管理，不因静态更新随意改动。
 3. 推送代码，等待 Pages 部署成功。
 4. 旧设备联网打开应用或在设置中“检查更新”。新资源准备好后出现“更新应用”；保存当前内容后再更新。
 5. 数据留在 IndexedDB，不会被清理旧静态缓存的操作删除。V1.1 已实现 Schema 1 → 2 的原子迁移，库名、state 仓库和 data 键不变；失败不写回，禁止以清除数据解决升级。
@@ -80,3 +80,9 @@ GitHub 认证请通过正常登录流程完成，不要把密码或访问令牌�
 新增生产模块必须同时列入 `sw.js` 的 CORE 和工作流 `cp` 清单。保持相对路径。用户记录在浏览器，不在构建产物中。
 
 升级前建议导出旧版完整备份。已升级为 Schema 2 的数据库不能直接交给 Schema 1 程序读取；**不要只回退应用代码后继续写入同一库**。优先发布兼容 Schema 2 的修复。确需回退时，使用另一个测试路径/浏览器环境并导入事先保留的旧版备份，先核对再迁移，不覆盖唯一原始数据。
+
+## V1.2 增量导入
+
+Schema 仍为 2，IndexedDB 物理版本仍为 1，无新迁移。新增 `incremental-import.js`、`import-format.js` 必须与其余静态文件一起发布并预缓存。完整格式文档和 tests 中虚构 JSON 示例仅留在源码，不部署到 Pages。
+
+更新后设置页显示 1.2.0，并出现独立的增量导入与复制格式入口。使用增量文件时选择“选择增量 JSON”，完整备份仍使用“选择备份”。
